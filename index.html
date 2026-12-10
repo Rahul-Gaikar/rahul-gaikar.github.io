@@ -183,10 +183,10 @@
     transition: transform 0.6s cubic-bezier(.34, 1.4, .5, 1), background-color 0.3s var(--ease);
   }
   .plus::after { transform: rotate(90deg); }
-  .project summary:hover .plus, .nb-card summary:hover .plus { border-color: var(--muted); transform: scale(1.08); }
-  .project summary:active .plus, .nb-card summary:active .plus { transform: scale(0.9); }
-  .project details[open] .plus, .nb-card details[open] .plus { transform: rotate(180deg); }
-  .project details[open] .plus::after, .nb-card details[open] .plus::after { transform: rotate(0deg) scaleX(0.4); opacity: 0; }
+  .project summary:hover .plus, .nb-card summary:hover .plus, .history summary:hover .plus { border-color: var(--muted); transform: scale(1.08); }
+  .project summary:active .plus, .nb-card summary:active .plus, .history summary:active .plus { transform: scale(0.9); }
+  .project details[open] .plus, .nb-card details[open] .plus, details.history[open] .plus { transform: rotate(180deg); }
+  .project details[open] .plus::after, .nb-card details[open] .plus::after, details.history[open] .plus::after { transform: rotate(0deg) scaleX(0.4); opacity: 0; }
   .plus::after { transition: transform 0.6s cubic-bezier(.34, 1.4, .5, 1), opacity 0.25s var(--ease), background-color 0.3s var(--ease); }
   .p-body { padding: 0 0 1.5rem; }
   @keyframes p-open { from { opacity: 0; transform: translateY(-6px); } }
@@ -338,6 +338,61 @@
   .spark-dot.is-on { fill: var(--link); }
   .spark-cap { margin-top: 0.375rem; font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
   .stats-source { grid-column: 1 / -1; padding-top: 0.75rem; border-top: 1px solid var(--line); font-size: 0.8125rem; color: var(--muted); }
+
+  /* ---------- How I got here: a vertical path of stops ---------- */
+  .path { list-style: none; margin: 0.25rem 0 0; padding: 0; position: relative; }
+  .stop { position: relative; padding: 0 0 2rem 2.25rem; }
+  .stop:last-child { padding-bottom: 0; }
+  .stop::before { /* the line to the next stop */
+    content: ""; position: absolute; left: 0.4375rem; top: 1.25rem; bottom: -0.25rem; width: 1.5px;
+    background: var(--line); transform-origin: top;
+  }
+  .stop:last-child::before { display: none; }
+  .stop-dot {
+    position: absolute; left: 0; top: 0.375rem; width: 1rem; height: 1rem; border-radius: 50%;
+    background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--muted);
+  }
+  .stop.is-featured .stop-dot { background: var(--ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 12%, transparent); }
+  .stop.is-now .stop-dot { background: var(--building); box-shadow: 0 0 0 4px color-mix(in srgb, var(--building) 22%, transparent); }
+  .stop.is-now .stop-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--building); animation: stop-ring 2.4s ease-out infinite; }
+  @keyframes stop-ring { from { transform: scale(0.8); opacity: 0.8; } to { transform: scale(2); opacity: 0; } }
+  .stop-tag { margin: 0 0 0.25rem; font-family: var(--display); font-size: 0.8125rem; color: var(--muted); }
+  .stop.is-now .stop-tag { color: var(--building); font-weight: 600; }
+  .stop-name { margin: 0; font-family: var(--display); font-weight: 600; font-size: 1.375rem; letter-spacing: -0.02em; line-height: 1.2; }
+  .stop-role { margin: 0.125rem 0 0; font-family: var(--display); font-size: 0.9375rem; color: var(--muted); }
+  .stop-text { margin: 0.5rem 0 0; max-width: 34rem; line-height: 1.6; }
+  .stop-owned { list-style: none; margin: 0.875rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.375rem; }
+  .stop-owned li { font-family: var(--display); font-size: 0.8125rem; padding: 0.3125rem 0.75rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); }
+  .stop-proud { margin: 0.875rem 0 0; padding-left: 0.875rem; border-left: 2px solid var(--ink); line-height: 1.55; }
+  .stop-quote { margin: 1rem 0 0; }
+  .stop-quote p { margin: 0; font-style: italic; line-height: 1.55; }
+  .stop-quote cite { display: block; margin-top: 0.375rem; font-style: normal; font-family: var(--display); font-size: 0.8125rem; color: var(--muted); }
+  .stop-link { display: inline-block; margin-top: 0.625rem; font-family: var(--display); font-size: 0.875rem; color: var(--link); text-decoration: none; }
+  .stop-link:hover { text-decoration: underline; }
+  .stop-link span { display: inline-block; transition: transform 0.3s cubic-bezier(.34, 1.4, .5, 1); }
+  .stop-link:hover span { transform: translate(2px, -2px); }
+  .stop-link[href^="#"]:hover span { transform: translateY(-2px); }
+  .stop-badge { display: inline-flex; align-items: center; gap: 0.375rem; margin-left: 0.625rem; padding: 0.1875rem 0.625rem; vertical-align: 0.2em; border-radius: 999px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0; color: var(--shipped); background: color-mix(in srgb, var(--shipped) 12%, transparent); }
+  .stop-badge::before { content: ""; width: 0.375rem; height: 0.375rem; border-radius: 50%; background: currentColor; }
+  .stop-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+  .stop.is-archive .stop-dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); border-radius: 0.25rem; transform: rotate(45deg) scale(0.8); }
+  .path.will-draw .stop.is-archive .stop-dot { transform: rotate(45deg) scale(0); }
+  .path.will-draw .stop.is-archive.is-in .stop-dot { transform: rotate(45deg) scale(0.8); }
+  /* Collapsed by default: one quiet line with the same plus as the project list */
+  .history summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.25rem 0 0.5rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .history summary::-webkit-details-marker { display: none; }
+  .history summary:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 6px; }
+  .h-line { color: var(--muted); line-height: 1.5; transition: color 0.25s var(--ease); }
+  .history summary:hover .h-line, .history[open] .h-line { color: var(--ink); }
+  .plus { flex: none; }
+  .history .p-body { padding: 1.5rem 0 0.5rem; }
+  /* Scroll-in: the line draws down, the dot springs, the text rises */
+  .path.will-draw .stop::before { transform: scaleY(0); transition: transform 0.9s cubic-bezier(.2, .8, .2, 1) 0.2s; }
+  .path.will-draw .stop-dot { transform: scale(0); transition: transform 0.6s cubic-bezier(.34, 1.56, .64, 1); }
+  .path.will-draw .stop-box { opacity: 0; transform: translateY(12px); transition: opacity 0.5s var(--ease) 0.1s, transform 0.7s cubic-bezier(.2, .8, .2, 1) 0.1s; }
+  .path.will-draw .stop.is-in::before { transform: none; }
+  .path.will-draw .stop.is-in .stop-dot, .path.will-draw .stop.is-in .stop-box { transform: none; opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .stop.is-now .stop-dot::after { animation: none; display: none; } }
 
   /* ---------- Hire block: a quiet card; the headline does the work, not the colour ---------- */
   :root { --card: #FFFFFF; }
@@ -946,8 +1001,11 @@
     </section>
 
     <section aria-labelledby="before">
-      <h2 id="before">Before this</h2>
-      <p id="background"></p>
+      <h2 id="before">How I got here</h2>
+      <details class="history" id="history">
+        <summary><span class="h-line">Product designer at Port, then freelance motion.</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="p-body"><ol class="path" id="path"></ol></div>
+      </details>
     </section>
 
     <section class="hire" aria-labelledby="hire">
@@ -1117,7 +1175,40 @@ const SITE = {
     }
   ],
 
-  background: "I spent two years at Port, a messaging app that has since shut down. I designed its motion system from scratch: transition timing, easing curves, and the logic for which motion belonged where. I also designed and built its website in Framer."
+  /* "How I got here": one entry per stop, oldest first. Empty fields stay hidden.
+     role, owned[], proud and quote on Port are waiting for Rahul's details. */
+  path: [
+    {
+      tag: "Then", name: "Port", meta: "Startup · 2 years",
+      role: "Product designer",
+      text: "A messaging app, since shut down. My main job was the app\u2019s UX: how it worked, screen by screen. I also designed its motion system from scratch, and designed and built its website in Framer.",
+      owned: ["App UX", "Product design", "Motion system", "Website in Framer"],
+      proud: "",
+      quote: null,   // { text: "", by: "" }
+      featured: true
+    },
+    {
+      tag: "Then", name: "Freelance motion", meta: "",
+      text: "Motion work for Akirolabs, Chatlabs, and Actalyst.",
+      badge: "Open to projects",
+      link: { label: "See the motion work", url: "https://motionbyrahul.framer.website/#work" }
+    },
+    {
+      tag: "Now", name: "Building my own apps", meta: "",
+      text: "Designing products, then building them myself with AI-assisted coding.",
+      link: { label: "See what I\u2019m building", url: "#now-building" },
+      now: true
+    },
+    {
+      tag: "Also", name: "This site, rebuilt in public", meta: "",
+      text: "I keep every version, so you can see where it started.",
+      links: [
+        { label: "v1, the first site", url: "versions/v1/" },
+        { label: "v2, shipped 25 Nov 2026", url: "versions/v2/" }
+      ],
+      archive: true
+    }
+  ]
 };
 
 /* ---------- Rendering: no need to touch this for content updates ---------- */
@@ -1132,7 +1223,61 @@ const SITE = {
 
   $("intro").textContent = SITE.intro;
   $("now").textContent = SITE.now;
-  $("background").textContent = SITE.background;
+  // How I got here: a path of stops
+  (function () {
+    const list = $("path");
+    (SITE.path || []).forEach((st) => {
+      const li = el("li", "stop" + (st.featured ? " is-featured" : "") + (st.now ? " is-now" : "") + (st.archive ? " is-archive" : ""));
+      li.appendChild(el("span", "stop-dot"));
+      const box = el("div", "stop-box");
+      const top = el("p", "stop-tag", st.tag);
+      if (st.meta) top.appendChild(el("span", "stop-meta", " · " + st.meta.replace(/^ · /, "")));
+      box.appendChild(top);
+      const nm = el("h3", "stop-name", st.name);
+      if (st.badge) nm.appendChild(el("span", "stop-badge", st.badge));
+      box.appendChild(nm);
+      if (st.role) box.appendChild(el("p", "stop-role", st.role));
+      if (st.text) box.appendChild(el("p", "stop-text", st.text));
+      if (st.owned && st.owned.length) {
+        const ul = el("ul", "stop-owned");
+        st.owned.forEach((o) => ul.appendChild(el("li", null, o)));
+        box.appendChild(ul);
+      }
+      if (st.proud) box.appendChild(el("p", "stop-proud", st.proud));
+      if (st.quote && st.quote.text) {
+        const q = el("blockquote", "stop-quote");
+        q.appendChild(el("p", null, "\u201C" + st.quote.text + "\u201D"));
+        if (st.quote.by) q.appendChild(el("cite", null, st.quote.by));
+        box.appendChild(q);
+      }
+      if (st.links) {
+        const row = el("div", "stop-links");
+        st.links.forEach((l) => {
+          const a = el("a", "stop-link", l.label + " ");
+          a.href = l.url;
+          a.appendChild(el("span", null, "\u2197")).setAttribute("aria-hidden", "true");
+          row.appendChild(a);
+        });
+        box.appendChild(row);
+      }
+      if (st.link) {
+        const a = el("a", "stop-link", st.link.label + " ");
+        a.href = st.link.url;
+        a.appendChild(el("span", null, st.link.url[0] === "#" ? "\u2191" : "\u2197")).setAttribute("aria-hidden", "true");
+        box.appendChild(a);
+      }
+      li.appendChild(box);
+      list.appendChild(li);
+    });
+    // Draw the line and pop each stop in as it scrolls into view
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      list.classList.add("will-draw");
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+      }), { threshold: 0.35, rootMargin: "0px 0px -10% 0px" });
+      list.querySelectorAll(".stop").forEach((li) => io.observe(li));
+    }
+  })();
   $("updated").textContent = SITE.updated;
 
   // Claude goal card (numbers from goal.js)
@@ -1380,7 +1525,7 @@ const SITE = {
 
   // Smooth open and close: animate the row's height instead of snapping
   const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll("#projects details, #nb-list details").forEach((d) => {
+  document.querySelectorAll("#projects details, #nb-list details, #history").forEach((d) => {
     const sum = d.querySelector("summary"), body = d.querySelector(".p-body");
     let anim = null;
     sum.addEventListener("click", (e) => {
