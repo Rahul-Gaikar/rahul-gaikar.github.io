@@ -43,14 +43,14 @@ Rahul is a product designer, not a developer. Talk to him in plain words, show c
 
 ## Live site (`main`) currently has
 
-v2 shipped on 25 Nov 2026, so `main` and `v2` are identical right now. New experiments go on `v2` again; the pre-v2 live site is saved as the git tag `live-before-v2`.
+The purple site (v3) launched on 25 Dec 2026. The site before it is saved as the git tag `live-before-v3`; the pre-v2 site is `live-before-v2`. v1 and v2 stay browsable in `versions/`.
 
-- **Nav:** profile pill on the left (turns into a "you are here" label with a rolling section-name animation on scroll); links tuck into a **progress circle** on the right; hover the circle to fan them out on laptops. When the open bar would touch the profile pill, the two **merge like liquid** (SVG goo filter). On phones, tapping the circle opens a **dropdown card** that merges with the profile pill into one container (links, X/GitHub, theme toggle). On the narrowest phones the avatar melts into the bar.
-- **"Building now"** section: Hourglass 3D and Hatchwise (Miscrits breeding calculator, hatchwise-neon.vercel.app), collapsible cards, with a stats area (milestones + waitlist) that stays hidden until real data is added.
-- **Projects as an expandable list** (outlined plus that turns into a minus), with smooth height animation: Glowfinder (new, visits/sign-ups sparkline), Hourglass (website, APK, GitHub links), Orbito 3D, Bucket List. A hover-preview system is wired in (`media: { type: "image" | "video", src, poster, alt }` per project) and turns on once visuals exist.
-- "Before this" (Port), "Motion for hire" (quiet neutral card), "Say hello" with email + copy button and the Claude-goal card (neutral, warms to orange on hover/tap).
-- Footer with avatar, one-liner and social pills (X, YouTube, Instagram, GitHub) with a fill-and-roll hover. **Rahul doesn't like this hover yet; leave it until he shares his changes.**
-- Charcoal dark theme (`#0F0F10`).
+- **Look:** Geist font, purple frame by default, with light and dark themes (saved as `airy-theme`). Fixed sidebar on laptops, top bar and full-screen menu on phones. The colour and font rules above describe v2 and the support page.
+- **Containers:** each section is a rounded card. On laptops a card closes fully as the next one rises (scroll engine near the end of `index.html`).
+- **Intro:** headline plus a tap-through chat (`TOPICS` in the `chat()` function).
+- **Opening reveal:** one chat bubble opens into the whole container. Once per visit, skipped by a tap, key or scroll, off with reduced motion or a `#section` link. Add `?reveal` to the address to replay it.
+- **Content:** all in the `SITE` object (`building`, `projects`, `path`). Pictures are in `media/`. Bucket List has no picture yet.
+- **Support page** still uses the old v2 look.
 
 ## Open items (ask Rahul)
 
