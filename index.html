@@ -66,16 +66,16 @@
   --tile-ink: #FFFFFF;
   --tile-soft: rgba(255, 255, 255, 0.68);
   --pill: rgba(255, 255, 255, 0.14);
-  --shadow: 0 24px 60px -32px rgba(30, 10, 90, 0.45);
+  --shadow: 0 1.5rem 3.75rem -2rem rgba(30, 10, 90, 0.45);
   --scrim: rgba(18, 12, 40, 0.5);
   --claude: #D97757;
   --claude-deep: #B85433;
   --focus: #FFFFFF;
   --focus-card: #5534D6;
 
-  --r-card: 18px;
-  --r-tile: 14px;
-  --r-small: 8px;
+  --r-card: 1.125rem;
+  --r-tile: 0.875rem;
+  --r-small: 0.5rem;
 }
 [data-theme="light"] {
   --frame: #ECECF2;
@@ -85,7 +85,7 @@
   --side-fill: rgba(28, 27, 34, 0.06);
   --side-well: rgba(28, 27, 34, 0.06);
   --accent: #5534D6;
-  --shadow: 0 24px 60px -36px rgba(20, 20, 40, 0.3);
+  --shadow: 0 1.5rem 3.75rem -2.25rem rgba(20, 20, 40, 0.3);
   --scrim: rgba(20, 20, 30, 0.4);
   --focus: #5534D6;
 }
@@ -112,6 +112,21 @@
   --focus-card: #A794FF;
 }
 
+/* ---------- Big screens ----------
+   Every size on the page is in rem, so this one line grows all of it together. Up to about 1640px
+   wide nothing changes; beyond that the page grows with the window, up to 25% bigger. The height
+   counts too, so a wide but short window never ends up with containers too tall for it. */
+html { font-size: clamp(100%, min(0.977vw, 1.818vh), 125%); }
+:root {
+  --page: 86rem;                                        /* menu + containers stop growing here */
+  --side-gap: max(0px, calc((100% - var(--page)) / 2)); /* and sit in the middle as one block */
+}
+/* icons follow the text size */
+:where(svg[width="14"]) { width: .875rem; height: .875rem; }
+:where(svg[width="16"]) { width: 1rem; height: 1rem; }
+:where(svg[width="22"]) { width: 1.375rem; height: 1.375rem; }
+:where(svg[width="24"]) { width: 1.5rem; height: 1.5rem; }
+
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; overflow-x: clip; }
@@ -131,33 +146,33 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Layout: fixed sidebar, a stack of containers on the right ---------- */
 :root {
-  --edge: 40px;   /* frame margin */
-  --gap: 20px;    /* space between containers */
+  --edge: 2.5rem;   /* frame margin */
+  --gap: 1.25rem;    /* space between containers */
   --stick: var(--edge);   /* containers close fully, so each one rises to the top edge */
-  --tall: min(640px, calc(100dvh - 2 * var(--edge)));
+  --tall: clamp(27.5rem, calc(100dvh - 2 * var(--edge) - var(--gap) - 6.875rem), 40rem);   /* natural height, always leaving room for the next title to peek */
   --well: #F6F5FA;
 }
 [data-theme="dark"] { --well: #222227; }
 
 .side {
-  position: fixed; left: 0; top: var(--edge); bottom: var(--edge); width: 216px; z-index: 30;
+  position: fixed; left: var(--side-gap); top: var(--edge); bottom: var(--edge); width: 13.5rem; z-index: 30;
   display: flex; flex-direction: column; justify-content: space-between;
-  padding: 0 24px 0 28px;
+  padding: 0 1.5rem 0 1.75rem;
   color: var(--side-ink);
-  font-size: 13.5px;
+  font-size: 0.84375rem;
   overflow-y: auto;
 }
-.side-top { display: flex; flex-direction: column; gap: 40px; }
-.me { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.me img { width: 34px; height: 34px; border-radius: 50%; background: var(--side-fill); }
+.side-top { display: flex; flex-direction: column; gap: 2.5rem; }
+.me { display: flex; align-items: center; gap: 0.625rem; text-decoration: none; }
+.me img { width: 2.125rem; height: 2.125rem; border-radius: 50%; background: var(--side-fill); }
 .me-name { font-weight: 500; line-height: 1.3; }
-.me-role { font-size: 12px; color: var(--side-soft); line-height: 1.3; }
+.me-role { font-size: 0.75rem; color: var(--side-soft); line-height: 1.3; }
 
 .group { display: flex; flex-direction: column; gap: 1px; }
-.group-label { font-size: 12px; color: var(--side-muted); margin-bottom: 8px; }
+.group-label { font-size: 0.75rem; color: var(--side-muted); margin-bottom: 0.5rem; }
 .nav-link {
-  display: flex; align-items: center; gap: 10px;
-  padding: 6px 8px; margin: 0 -8px; border-radius: var(--r-small);
+  display: flex; align-items: center; gap: 0.625rem;
+  padding: 0.375rem 0.5rem; margin: 0 -0.5rem; border-radius: var(--r-small);
   color: var(--side-soft); text-decoration: none;
   transition: background-color .2s ease, color .2s ease;
 }
@@ -166,20 +181,20 @@ button { font: inherit; color: inherit; }
 .nav-link svg { flex: none; }
 .nav-link .label { flex: 1; }
 .count {
-  font-size: 11px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 5px;
+  font-size: 0.6875rem; min-width: 1.125rem; height: 1.125rem; padding: 0 0.3125rem; border-radius: 0.3125rem;
   background: var(--side-fill); display: inline-flex; align-items: center; justify-content: center;
 }
 .ext { opacity: .6; }
 
-.side-bottom { display: flex; flex-direction: column; gap: 14px; padding-top: 24px; }
-.side-links { display: flex; gap: 16px; font-size: 12px; }
+.side-bottom { display: flex; flex-direction: column; gap: 0.875rem; padding-top: 1.5rem; }
+.side-links { display: flex; gap: 1rem; font-size: 0.75rem; }
 .side-links a { color: var(--side-soft); text-decoration: none; }
 .side-links a:hover { color: var(--side-ink); }
 
-.themes { display: flex; padding: 3px; border-radius: 10px; background: var(--side-well); border: 0; margin: 0; }
+.themes { display: flex; padding: 0.1875rem; border-radius: 0.625rem; background: var(--side-well); border: 0; margin: 0; }
 .themes button {
   flex: 1; display: flex; justify-content: center; align-items: center;
-  padding: 6px 0; border: 0; border-radius: var(--r-small); background: transparent;
+  padding: 0.375rem 0; border: 0; border-radius: var(--r-small); background: transparent;
   color: var(--side-soft); cursor: pointer;
   transition: background-color .2s ease, color .2s ease;
 }
@@ -187,7 +202,7 @@ button { font: inherit; color: inherit; }
 .themes button[aria-pressed="true"] { background: var(--side-fill); color: var(--side-ink); }
 
 .stack {
-  margin-left: 216px; padding: var(--edge) var(--edge) var(--edge) 0;
+  margin-left: calc(13.5rem + var(--side-gap)); margin-right: var(--side-gap); padding: var(--edge) var(--edge) var(--edge) 0;
   display: flex; flex-direction: column; gap: var(--gap);
 }
 .card {
@@ -198,9 +213,9 @@ button { font: inherit; color: inherit; }
   transition: background-color .4s ease;
 }
 .end { display: flex; flex-direction: column; gap: var(--gap); }
-.full { padding: 52px clamp(28px, 5vw, 72px); }
-.card.intro { height: min(480px, calc(100dvh - 2 * var(--edge))); display: flex; }
-.card.intro .full { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: minmax(0, 1fr); gap: 40px; padding: 14px 14px 14px clamp(28px, 5vw, 56px); }
+.full { padding: 3.25rem clamp(1.75rem, 5vw, 4.5rem); }
+.card.intro { height: min(30rem, calc(100dvh - 2 * var(--edge))); display: flex; }
+.card.intro .full { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: minmax(0, 1fr); gap: 2.5rem; padding: 0.875rem 0.875rem 0.875rem clamp(1.75rem, 5vw, 3.5rem); }
 .card.tall { height: var(--tall); display: flex; }
 .card.tall .full { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 
@@ -213,77 +228,82 @@ button { font: inherit; color: inherit; }
 /* ---------- Intro: a short headline and a chat you can tap through ---------- */
 :root { --bubble: #FFFFFF; --online: #1B8F4D; }
 [data-theme="dark"] { --bubble: #2C2C33; --online: #3DBE74; }
-.intro-copy { padding: 42px 0 34px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
-.intro-copy h1 { margin: 0; font-size: 34px; line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; max-width: 13ch; overflow-wrap: break-word; }
-.intro-copy p { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 16px 0 0; max-width: 24rem; }
-.nudge { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; margin: 0; }
+.intro-copy { padding: 2.625rem 0 2.125rem; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.intro-copy h1 { margin: 0; font-size: 2.125rem; line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; max-width: 13ch; overflow-wrap: break-word; }
+.intro-copy p { color: var(--muted); font-size: 0.9375rem; line-height: 1.6; margin: 1rem 0 0; max-width: 24rem; }
+.nudge { font-size: 0.8125rem; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; margin: 0; }
 
 :root { --chat-bg: #EEECF5; --bubble-edge: rgba(28, 27, 34, .07); --calm: cubic-bezier(.22, 1, .36, 1); }
 [data-theme="dark"] { --chat-bg: #1D1D21; --bubble-edge: rgba(255, 255, 255, .05); }
-.chat { border-radius: 14px; background: var(--chat-bg); display: flex; flex-direction: column; min-height: 0; min-width: 0; }
-.chat-head { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 13.5px; }
-.chat-head img { width: 28px; height: 28px; border-radius: 50%; }
+.chat { border-radius: 0.875rem; background: var(--chat-bg); display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.chat-head { display: flex; align-items: center; gap: 0.625rem; padding: 0.875rem 1.125rem; border-bottom: 1px solid var(--line); font-size: 0.84375rem; }
+.chat-head img { width: 1.75rem; height: 1.75rem; border-radius: 50%; }
 .chat-head b { font-weight: 500; display: block; line-height: 1.2; }
-.chat-head small { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 5px; }
-.chat-head small i { width: 6px; height: 6px; border-radius: 50%; background: var(--online); }
+.chat-head small { color: var(--muted); font-size: 0.75rem; display: flex; align-items: center; gap: 0.3125rem; }
+.chat-head small i { width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--online); }
 /* old messages melt away under the header instead of being sliced */
-.thread { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 28px 18px 8px; display: flex; flex-direction: column; gap: 2px; scrollbar-width: none; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40px); mask-image: linear-gradient(to bottom, transparent 0, #000 40px); }
+.thread { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1.75rem 1.125rem 0.5rem; display: flex; flex-direction: column; gap: 2px; scrollbar-width: none; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 2.5rem); mask-image: linear-gradient(to bottom, transparent 0, #000 2.5rem); }
 .thread::-webkit-scrollbar { display: none; }
 .thread > :first-child { margin-top: auto; }
-.day { align-self: center; font-size: 11.5px; color: var(--muted); margin: 0 0 10px; }
+.day { align-self: center; font-size: 0.71875rem; color: var(--muted); margin: 0 0 0.625rem; }
 /* bubbles group like a real messenger: tight runs, the tail only on the last one */
-.msg { max-width: 82%; padding: 9px 13px; border-radius: 18px; font-size: 14px; line-height: 1.45; transform-origin: 0 100%; animation: pop .38s var(--calm) both; }
-.msg.me { display: block; align-self: flex-start; background: var(--bubble); color: var(--ink); border-bottom-left-radius: 4px; box-shadow: 0 0 0 1px var(--bubble-edge), 0 1px 2px rgba(28, 27, 34, .05); }
-.thread .me + .me { border-top-left-radius: 6px; }
-.thread .me:has(+ .me) { border-bottom-left-radius: 6px; }
-.msg.you { align-self: flex-end; background: var(--accent); color: var(--on-accent); border-bottom-right-radius: 4px; transform-origin: 100% 100%; margin-top: 12px; }
-.msg.you + .me, .msg.you + .typing, .seen + .me, .seen + .typing { margin-top: 12px; }
-.msg a { color: var(--accent); text-underline-offset: 3px; }
-.seen { align-self: flex-end; font-size: 11px; color: var(--muted); margin: 3px 4px 0; opacity: 0; transition: opacity .3s ease; }
+.msg { max-width: 82%; padding: 0.5625rem 0.8125rem; border-radius: 1.125rem; font-size: 0.875rem; line-height: 1.45; transform-origin: 0 100%; animation: pop .38s var(--calm) both; }
+.msg.me { display: block; align-self: flex-start; background: var(--bubble); color: var(--ink); border-bottom-left-radius: 0.25rem; box-shadow: 0 0 0 1px var(--bubble-edge), 0 1px 2px rgba(28, 27, 34, .05); }
+.thread .me + .me { border-top-left-radius: 0.375rem; }
+.thread .me:has(+ .me) { border-bottom-left-radius: 0.375rem; }
+.msg.you { align-self: flex-end; background: var(--accent); color: var(--on-accent); border-bottom-right-radius: 0.25rem; transform-origin: 100% 100%; margin-top: 0.75rem; }
+.msg.you + .me, .msg.you + .typing, .seen + .me, .seen + .typing { margin-top: 0.75rem; }
+.msg a { color: var(--accent); text-underline-offset: 0.1875rem; }
+.seen { align-self: flex-end; font-size: 0.6875rem; color: var(--muted); margin: 0.1875rem 0.25rem 0; opacity: 0; transition: opacity .3s ease; }
 .seen.on { opacity: 1; }
-@keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.97); } to { opacity: 1; transform: none; } }
-.typing { align-self: flex-start; background: var(--bubble); border-radius: 18px; border-bottom-left-radius: 4px; padding: 12px 14px; display: flex; gap: 4px; box-shadow: 0 0 0 1px var(--bubble-edge); animation: pop .3s var(--calm) both; }
-.me + .typing { margin-top: 2px; border-top-left-radius: 6px; }
-.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: dot 1s infinite ease-in-out; }
+@keyframes pop { from { opacity: 0; transform: translateY(0.375rem) scale(.97); } to { opacity: 1; transform: none; } }
+.typing { align-self: flex-start; background: var(--bubble); border-radius: 1.125rem; border-bottom-left-radius: 0.25rem; padding: 0.75rem 0.875rem; display: flex; gap: 0.25rem; box-shadow: 0 0 0 1px var(--bubble-edge); animation: pop .3s var(--calm) both; }
+.me + .typing { margin-top: 2px; border-top-left-radius: 0.375rem; }
+.typing i { width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--muted); animation: dot 1s infinite ease-in-out; }
 .typing i:nth-child(2) { animation-delay: .15s; }
 .typing i:nth-child(3) { animation-delay: .3s; }
-@keyframes dot { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-3px); opacity: 1; } }
+@keyframes dot { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-0.1875rem); opacity: 1; } }
 /* apps arrive as one shared-link bubble with tappable rows */
-.msg.shared { display: block; width: 82%; padding: 6px; }
-.msg.shared .say { padding: 3px 7px 7px; }
-.row { display: flex; align-items: center; gap: 12px; padding: 7px; border-radius: 12px; text-decoration: none; color: var(--ink); transition: background-color .2s ease; }
+.msg.shared { display: block; width: 82%; padding: 0.375rem; }
+.msg.shared .say { padding: 0.1875rem 0.4375rem 0.4375rem; }
+.row { display: flex; align-items: center; gap: 0.75rem; padding: 0.4375rem; border-radius: 0.75rem; text-decoration: none; color: var(--ink); transition: background-color .2s ease; }
 .row + .row { position: relative; }
-.row + .row::before { content: ""; position: absolute; left: 59px; right: 7px; top: 0; border-top: 1px solid var(--line); }
+.row + .row::before { content: ""; position: absolute; left: 3.6875rem; right: 0.4375rem; top: 0; border-top: 1px solid var(--line); }
 .row:hover { background: var(--chat-bg); }
 .row:hover::before, .row:hover + .row::before { opacity: 0; }
-.row .shot { width: 40px; height: 40px; border-radius: 10px; overflow: hidden; background: var(--line); flex: none; }
+.row .shot { width: 2.5rem; height: 2.5rem; border-radius: 0.625rem; overflow: hidden; background: var(--line); flex: none; }
 .row .shot img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
-.row b { display: block; font-weight: 500; font-size: 13.5px; line-height: 1.3; }
-.row span { display: block; font-size: 12px; color: var(--muted); }
+.row b { display: block; font-weight: 500; font-size: 0.84375rem; line-height: 1.3; }
+.row span { display: block; font-size: 0.75rem; color: var(--muted); }
 .row svg { margin-left: auto; color: var(--muted); flex: none; transition: transform .2s var(--calm); }
 .row:hover svg { transform: translateX(2px); }
-.replies { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; padding: 10px 14px 14px; min-height: 64px; }
-.chip { display: inline-flex; align-items: center; min-height: 40px; border: 1px solid var(--line); background: var(--bubble); color: var(--ink); border-radius: 99px; padding: 0 15px; font-size: 13.5px; cursor: pointer; transition: transform .2s var(--calm), border-color .2s, color .2s; animation: pop .3s var(--calm) both; }
+.replies { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.375rem; padding: 0.625rem 0.875rem 0.875rem; min-height: 4rem; }
+.chip { display: inline-flex; align-items: center; min-height: 2.5rem; border: 1px solid var(--line); background: var(--bubble); color: var(--ink); border-radius: 6.1875rem; padding: 0 0.9375rem; font-size: 0.84375rem; cursor: pointer; transition: transform .2s var(--calm), border-color .2s, color .2s; animation: pop .3s var(--calm) both; }
 .chip:hover { border-color: var(--accent); color: var(--accent); }
 .chip:active { transform: scale(.96); }
 .chip.ghost { color: var(--muted); background: transparent; }
 .chip.flyer { position: fixed; z-index: 90; margin: 0; pointer-events: none; animation: none; transition: transform .45s var(--calm), background-color .35s ease, color .35s ease, border-color .35s ease, border-radius .35s ease; }
-@media (pointer: coarse) { .chip { min-height: 44px; } }
+/* wide enough: a little more room for the chat, so the four questions fit on one line */
+@media (min-width: 1376px) {
+  .card.intro .full { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); }
+  .chip { padding: 0 .625rem; font-size: .8125rem; }
+}
+@media (pointer: coarse) { .chip { min-height: 2.75rem; } }
 @media (prefers-reduced-motion: reduce) { .msg, .typing, .chip, .typing i { animation: none; } .seen { transition: none; } }
 
 /* ---------- Hero ---------- */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: start; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4.5rem; align-items: start; }
 .hero h1 {
-  margin: 0; font-weight: 500; font-size: 23px; line-height: 1.55; letter-spacing: -0.01em;
+  margin: 0; font-weight: 500; font-size: 1.4375rem; line-height: 1.55; letter-spacing: -0.01em;
   overflow-wrap: break-word; min-width: 0;
 }
-.hero p { margin: 2px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.75; max-width: 34rem; }
+.hero p { margin: 2px 0 0; color: var(--muted); font-size: 0.90625rem; line-height: 1.75; max-width: 34rem; }
 .name {
-  position: relative; display: inline-block; padding: 0 8px; white-space: nowrap;
+  position: relative; display: inline-block; padding: 0 0.5rem; white-space: nowrap;
   text-decoration: none; color: var(--ink);
 }
 .name .arr { font-size: .72em; color: var(--accent); }
-.name svg { position: absolute; left: -4px; top: -6px; width: calc(100% + 8px); height: calc(100% + 10px); overflow: visible; pointer-events: none; }
+.name svg { position: absolute; left: -0.25rem; top: -0.375rem; width: calc(100% + 0.5rem); height: calc(100% + 0.625rem); overflow: visible; pointer-events: none; }
 .name path { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 340; stroke-dashoffset: 0; }
 .js .name path { animation: draw 1.1s .35s cubic-bezier(.65, 0, .35, 1) both; }
 @keyframes draw { from { stroke-dashoffset: 340; } to { stroke-dashoffset: 0; } }
@@ -291,16 +311,16 @@ button { font: inherit; color: inherit; }
 /* ---------- Sections ---------- */
 section { scroll-margin-top: var(--edge); }
 .sec-head {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-  padding-bottom: 14px; margin-bottom: 28px; border-bottom: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding-bottom: 0.875rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--line);
 }
-.sec-head h2 { margin: 0; font-weight: 500; font-size: 14.5px; }
+.sec-head h2 { margin: 0; font-weight: 500; font-size: 0.90625rem; }
 .sec-head h2 span { color: var(--muted); font-weight: 400; }
-.sec-head p { margin: 0; font-size: 13px; color: var(--muted); }
+.sec-head p { margin: 0; font-size: 0.8125rem; color: var(--muted); }
 
 /* Project tiles */
-.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 0; }
-.tall .tiles { flex: 1; min-height: 0; grid-auto-rows: minmax(0, 1fr); gap: 18px; }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
+.tall .tiles { flex: 1; min-height: 0; grid-auto-rows: minmax(0, 1fr); gap: 1.125rem; }
 .tall .tiles li { min-height: 0; }
 .tall .tile { height: 100%; aspect-ratio: auto; }
 #building .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -314,24 +334,24 @@ section { scroll-margin-top: var(--edge); }
 .tile.b { background: var(--tile-b); }
 .tile.c { background: var(--tile-c); }
 .tile .status {
-  position: absolute; top: 12px; right: 12px; font-size: 11.5px; padding: 3px 9px;
-  border-radius: 999px; background: var(--pill); color: var(--tile-ink);
+  position: absolute; top: 0.75rem; right: 0.75rem; font-size: 0.71875rem; padding: 0.1875rem 0.5625rem;
+  border-radius: 62.4375rem; background: var(--pill); color: var(--tile-ink);
 }
 .tile .shot {
   position: absolute; left: 50%; top: 42%; width: 60%; aspect-ratio: 16 / 10;
   border-radius: var(--r-small); overflow: hidden;
-  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0.75rem 1.75rem -0.625rem rgba(0, 0, 0, 0.55);
   transform: translate(-50%, -50%);
   transition: transform .5s cubic-bezier(.2, .8, .2, 1);
 }
 .tile .shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
 .tile .kind {
   position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%);
-  font-size: 13px; color: var(--tile-soft); white-space: nowrap;
+  font-size: 0.8125rem; color: var(--tile-soft); white-space: nowrap;
 }
-.tile .meta { position: absolute; left: 18px; right: 18px; bottom: 16px; }
-.tile .t { display: block; font-weight: 500; font-size: 14.5px; }
-.tile .s { display: block; font-size: 13.5px; color: var(--tile-soft); margin-top: 2px; }
+.tile .meta { position: absolute; left: 1.125rem; right: 1.125rem; bottom: 1rem; }
+.tile .t { display: block; font-weight: 500; font-size: 0.90625rem; }
+.tile .s { display: block; font-size: 0.84375rem; color: var(--tile-soft); margin-top: 2px; }
 .tile:hover .shot { transform: translate(-50%, -54%) scale(1.03); }
 
 
@@ -357,93 +377,160 @@ section { scroll-margin-top: var(--edge); }
 .tile.build .grid {
   position: absolute; inset: 0; z-index: -1;
   background-image: linear-gradient(var(--grid-night) 1px, transparent 1px), linear-gradient(90deg, var(--grid-night) 1px, transparent 1px);
-  background-size: 22px 22px; background-position: center top;
+  background-size: 1.375rem 1.375rem; background-position: center top;
   -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 62%, #000 30%, transparent 78%);
           mask-image: radial-gradient(ellipse 70% 75% at 50% 62%, #000 30%, transparent 78%);
 }
 .tile.build.day .grid { background-image: linear-gradient(var(--grid-day) 1px, transparent 1px), linear-gradient(90deg, var(--grid-day) 1px, transparent 1px); }
 .tile.build .glow { position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 60% 45% at 50% 100%, var(--glow), transparent 70%); }
-.tile.build .meta { top: 22px; bottom: auto; left: 22px; right: 96px; }
+.tile.build .meta { top: 1.375rem; bottom: auto; left: 1.375rem; right: 6rem; }
 .tile.build.day .s { color: var(--build-day-soft); }
-.tile.build .stage { display: block; margin-top: 10px; font-size: 12px; color: var(--tile-soft); }
+.tile.build .stage { display: block; margin-top: 0.625rem; font-size: 0.75rem; color: var(--tile-soft); }
 .tile.build.day .stage { color: var(--build-day-soft); }
 
 /* the phone rises out of the card; JS sinks it as the container closes */
 .tile.build .rise {
-  position: absolute; left: 50%; top: 31%; width: min(44%, 230px);
+  position: absolute; left: 50%; top: 31%; width: min(44%, 14.375rem);
   transform: translate(-50%, var(--sink, 0px)) scale(var(--shrink, 1));
   transform-origin: 50% 0;
 }
 .device {
-  display: block; padding: 5px; border-radius: 30px; background: var(--bezel);
-  box-shadow: 0 34px 60px -24px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  display: block; padding: 0.3125rem; border-radius: 1.875rem; background: var(--bezel);
+  box-shadow: 0 2.125rem 3.75rem -1.5rem rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
   transition: transform .6s cubic-bezier(.2, .8, .2, 1);
 }
-.device img { width: 100%; height: auto; border-radius: 25px; }
-.tile.build:hover .device { transform: translateY(-14px); }
-.tile.build.night .device { box-shadow: 0 34px 60px -24px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.06); }
+.device img { width: 100%; height: auto; border-radius: 1.5625rem; }
+.tile.build:hover .device { transform: translateY(-0.875rem); }
+.tile.build.night .device { box-shadow: 0 2.125rem 3.75rem -1.5rem rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.06); }
 
 /* How I got here: a path that draws itself (same motion as the live site) */
 :root { --building: #C77A00; }
 [data-theme="dark"] { --building: #E3A33B; }
 .path { list-style: none; margin: 0; padding: 0; position: relative; }
-.stop { position: relative; padding: 0 0 16px 34px; }
+.stop { position: relative; padding: 0 0 1rem 2.125rem; }
 .stop:last-child { padding-bottom: 0; }
 .stop::before { /* the line to the next stop */
-  content: ""; position: absolute; left: 6.5px; top: 18px; bottom: -2px; width: 1.5px;
+  content: ""; position: absolute; left: 0.40625rem; top: 1.125rem; bottom: -2px; width: 1.5px;
   background: var(--line); transform-origin: top;
 }
 .stop:last-child::before { display: none; }
 .stop-dot {
-  position: absolute; left: 0; top: 3px; width: 14px; height: 14px; border-radius: 50%;
+  position: absolute; left: 0; top: 0.1875rem; width: 0.875rem; height: 0.875rem; border-radius: 50%;
   background: var(--card); box-shadow: inset 0 0 0 1.5px var(--muted);
 }
-.stop.is-featured .stop-dot { background: var(--ink); box-shadow: 0 0 0 4px var(--line); }
-.stop.is-now .stop-dot { background: var(--building); box-shadow: 0 0 0 4px color-mix(in srgb, var(--building) 22%, transparent); }
+.stop.is-featured .stop-dot { background: var(--ink); box-shadow: 0 0 0 0.25rem var(--line); }
+.stop.is-now .stop-dot { background: var(--building); box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--building) 22%, transparent); }
 .stop.is-now .stop-dot::after {
-  content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--building);
+  content: ""; position: absolute; inset: -0.25rem; border-radius: 50%; border: 1.5px solid var(--building);
   animation: stop-ring 2.4s cubic-bezier(.2, .8, .2, 1) infinite;
 }
 @keyframes stop-ring { from { transform: scale(.8); opacity: .8; } to { transform: scale(2); opacity: 0; } }
-.stop.is-archive .stop-dot { background: transparent; border-radius: 3px; transform: rotate(45deg) scale(.8); }
-.stop .tag { display: block; font-size: 12px; color: var(--muted); }
+.stop.is-archive .stop-dot { background: transparent; border-radius: 0.1875rem; transform: rotate(45deg) scale(.8); }
+.stop .tag { display: block; font-size: 0.75rem; color: var(--muted); }
 .stop.is-now .tag { color: var(--building); font-weight: 500; }
-.stop h3 { margin: 2px 0 0; font-weight: 500; font-size: 15px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
-.stop .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
-.stop p { margin: 4px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; max-width: 46rem; }
-.badge { font-size: 11.5px; font-weight: 400; padding: 2px 9px; border-radius: 999px; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
-.owned { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.owned li { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
-.links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; font-size: 13.5px; }
-.links a { color: var(--accent); text-decoration: none; display: inline-flex; gap: 4px; align-items: center; }
-.links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.stop h3 { margin: 2px 0 0; font-weight: 500; font-size: 0.9375rem; display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.625rem; }
+.stop .sub { font-size: 0.8125rem; color: var(--muted); margin-top: 2px; }
+.stop p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.875rem; line-height: 1.6; max-width: 46rem; }
+.badge { font-size: 0.71875rem; font-weight: 400; padding: 2px 0.5625rem; border-radius: 62.4375rem; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.owned { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.owned li { font-size: 0.75rem; padding: 0.25rem 0.625rem; border-radius: 62.4375rem; border: 1px solid var(--line); color: var(--ink); }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.125rem; margin-top: 0.5rem; font-size: 0.84375rem; }
+.links a { color: var(--accent); text-decoration: none; display: inline-flex; gap: 0.25rem; align-items: center; }
+.links a:hover { text-decoration: underline; text-underline-offset: 0.1875rem; }
 .links a span { display: inline-block; transition: transform .3s cubic-bezier(.34, 1.4, .5, 1); }
 .links a:hover span { transform: translate(2px, -2px); }
 
-#story .full { padding-top: 40px; padding-bottom: 40px; }
-#story .sec-head { margin-bottom: 22px; }
+/* "How I got here" is a letter. The top and the stamped strip stay flat; the four parts between
+   them crease like a concertina as the container closes, until the two ends meet. */
+:root { --strip: color-mix(in srgb, var(--accent) 17%, var(--card)); --fold: #3E2896; --stripe: #4A2FC4; }
+[data-theme="dark"] { --fold: #7A66D8; --stripe: #8C74F2; } /* on dark paper the creases catch light instead of going black */
+#story { --pad: clamp(1.75rem, 5vw, 4.5rem); }
+#story .full { padding: 0; }
+.lt-head { box-shadow: 0 1px 0 var(--card); padding: 2.5rem var(--pad) 1.1875rem; background: var(--card); position: relative; z-index: 1; border-radius: var(--r-card) var(--r-card) 0 0; }
+.lt-head, #story .stop, .lt-foot { transition: background-color .4s ease; }
+.lt-head .sec-head { margin-bottom: 0; padding-bottom: 1.375rem; }
+#story .stop { padding-left: calc(var(--pad) + 2.125rem); padding-right: var(--pad); background: var(--card); transform-origin: 0 0; }
+#story .stop { box-shadow: 0 2px 0 var(--card); } /* seals the joints between the folds */
+#story .stop:first-child { border-top: 0.1875rem solid var(--card); }
+#story .stop:last-child { padding-bottom: 1.625rem; }
+#story .stop::before { left: calc(var(--pad) + 0.40625rem); }
+#story .stop-dot { left: var(--pad); }
+#story .stop::after { content: ""; position: absolute; inset: 0 0 -2px; pointer-events: none; opacity: var(--sh, 0); background: linear-gradient(transparent, var(--fold)); }
+#story .stop:nth-child(even)::after { background: linear-gradient(var(--fold), transparent); }
+#story { background: none; transition: none; } /* the paper itself carries the colour, so the notches are clear */
+#story.folding { box-shadow: none; }
+#story.folding .stop, #story.folding .lt-foot { will-change: transform; }
+#story.folding .stop::after, #story.folding .lt-foot::before { will-change: opacity; }
+.lt-foot { position: relative; z-index: 2; height: var(--foot, 7.25rem); padding: 0 var(--pad) 0.375rem; display: flex; align-items: center; gap: 1.25rem; background: var(--strip); overflow: hidden; border-radius: 0 0 var(--r-card) var(--r-card); }
+.lt-foot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 0.4375rem; background: repeating-linear-gradient(115deg, var(--stripe) 0 1.25rem, transparent 1.25rem 2rem, #FF7A2B 2rem 3.25rem, transparent 3.25rem 4rem); }
+.lt-foot::before, .lt-foot::after { pointer-events: none; } /* shading and stripe never block the hover */
+.lt-foot::before { content: ""; position: absolute; inset: 0 0 auto; height: 45%; opacity: var(--sh, 0); background: linear-gradient(var(--fold), transparent); }
+.lt-foot p { margin: 0; flex: 1; min-width: 0; font-size: 1.625rem; line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
+.lt-foot p span { display: block; color: color-mix(in srgb, var(--ink) 62%, var(--strip)); }
+.post-spot { flex: none; width: 9.375rem; height: 4.125rem; margin-right: -1.875rem; }
+.postmark { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--accent); stroke-opacity: .55; stroke-width: 1.6; transition: stroke-opacity .6s ease; }
+/* hover: the stamp lifts a touch. The spot itself never moves, so the edge can't flicker. */
+.stamp-spot { flex: none; position: relative; width: 4.75rem; height: 5.625rem; }
+.peel { display: block; transform: rotate(4deg); filter: drop-shadow(0 0 0 rgba(28, 16, 84, 0)); transition: transform .28s var(--calm), filter .28s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .post-spot:hover .postmark { stroke-opacity: .68; }
+  .stamp-spot:hover .peel { transform: translateY(-.125rem) rotate(2deg); filter: drop-shadow(0 .1875rem .25rem rgba(28, 16, 84, .2)); }
+}
+.stamp {
+  position: relative; display: block; width: 4.75rem; height: 5.625rem; padding: 0.4375rem; background: #fff;
+  -webkit-mask: linear-gradient(#000 0 0) center / calc(100% - 0.4375rem) calc(100% - 0.4375rem) no-repeat, radial-gradient(circle at 0.3125rem 0.3125rem, transparent 0.15rem, #000 0.175rem) -0.3125rem -0.3125rem / 0.59375rem 0.625rem;
+  mask: linear-gradient(#000 0 0) center / calc(100% - 0.4375rem) calc(100% - 0.4375rem) no-repeat, radial-gradient(circle at 0.3125rem 0.3125rem, transparent 0.15rem, #000 0.175rem) -0.3125rem -0.3125rem / 0.59375rem 0.625rem;
+}
+.stamp img { display: block; width: 3.875rem; height: 4.75rem; object-fit: cover; background: #FBF7F2; }
+.unfold { display: none; }
+.collapse-on .unfold {
+  display: block; position: absolute; z-index: 3; right: var(--pad); top: 2rem; padding: 0.5rem 0; border: 0; background: none;
+  font: inherit; font-size: 0.84375rem; color: var(--accent); cursor: pointer; opacity: 0; visibility: hidden;
+}
+.unfold:hover { text-decoration: underline; text-underline-offset: 0.1875rem; }
+/* not much height: only the stamped strip is left, and all of it is the button */
+.short .unfold { inset: 0; width: 100%; color: transparent; pointer-events: none; } /* clicks land on the letter itself, which opens it; the button stays for the keyboard */
+.short .unfold:focus-visible { outline-offset: -0.5rem; border-radius: var(--r-card); }
+#story.shut { cursor: pointer; }
+@media (max-width: 860px) {
+  .lt-foot { height: auto; padding: 1.125rem var(--pad) 1.5rem; }
+  .lt-foot { gap: 0.875rem; }
+  .lt-foot p { font-size: clamp(0.9375rem, 4.5vw, 1.25rem); }
+  .post-spot { display: none; }
+}
+
+/* the last two containers fill the space down to the bottom line */
+.collapse-on #hello { flex: 1; display: flex; }
+.collapse-on #hello .full { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.collapse-on #hello .goal { margin-bottom: 2.5rem; }
+.collapse-on #hello .foot { margin-top: auto; }
+.end.tight .hire .full { padding-top: 1.625rem; padding-bottom: 1.625rem; }
+.end.tight #hello .full { padding-top: 1.875rem; padding-bottom: 1.625rem; }
+.end.tight #hello .sec-head { margin-bottom: 1.25rem; }
+.end.tight #hello .foot { padding-top: 1rem; }
+.end.tight #hello .goal { margin-bottom: 1.5rem; }
 
 /* Scroll-in: the line draws down, the dot springs, the text rises */
 .path.will-draw .stop::before { transform: scaleY(0); transition: transform .9s cubic-bezier(.2, .8, .2, 1) .2s; }
 .path.will-draw .stop-dot { transform: scale(0); transition: transform .6s cubic-bezier(.34, 1.56, .64, 1); }
 .path.will-draw .stop.is-archive .stop-dot { transform: rotate(45deg) scale(0); }
-.path.will-draw .stop-box { opacity: 0; transform: translateY(12px); transition: opacity .5s ease .1s, transform .7s cubic-bezier(.2, .8, .2, 1) .1s; }
+.path.will-draw .stop-box { opacity: 0; transform: translateY(0.75rem); transition: opacity .5s ease .1s, transform .7s cubic-bezier(.2, .8, .2, 1) .1s; }
 .path.will-draw .stop.is-in::before { transform: none; }
 .path.will-draw .stop.is-in .stop-dot, .path.will-draw .stop.is-in .stop-box { transform: none; opacity: 1; }
 .path.will-draw .stop.is-archive.is-in .stop-dot { transform: rotate(45deg) scale(.8); }
 @media (prefers-reduced-motion: reduce) { .stop.is-now .stop-dot::after { display: none; } }
 
 /* Motion for hire */
-.hire .full { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; padding-top: 40px; padding-bottom: 40px; }
-.hire .label { font-size: 12px; color: var(--muted); }
-.hire h2 { margin: 6px 0 0; font-weight: 500; font-size: 23px; letter-spacing: -0.01em; }
-.hire p { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.7; max-width: 34rem; }
+.hire .full { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; padding-top: 2.5rem; padding-bottom: 2.5rem; }
+.hire .label { font-size: 0.75rem; color: var(--muted); }
+.hire h2 { margin: 0.375rem 0 0; font-weight: 500; font-size: 1.4375rem; letter-spacing: -0.01em; }
+.hire p { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.90625rem; line-height: 1.7; max-width: 34rem; }
 
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 10px 16px; border-radius: 10px; border: 0; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
+  padding: 0.625rem 1rem; border-radius: 0.625rem; border: 0; cursor: pointer;
   background: var(--accent); color: var(--on-accent);
-  font-size: 13.5px; font-weight: 500; text-decoration: none; white-space: nowrap;
+  font-size: 0.84375rem; font-weight: 500; text-decoration: none; white-space: nowrap;
   transition: background-color .2s ease, transform .15s ease;
 }
 .btn:hover { background: var(--accent-deep); }
@@ -452,56 +539,56 @@ section { scroll-margin-top: var(--edge); }
 .btn.ghost:hover { background: var(--line); }
 
 /* Say hello */
-.hello-lead { margin: 0 0 6px; font-weight: 500; font-size: 23px; letter-spacing: -0.01em; }
-.hello-text { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
-.email-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px; }
+.hello-lead { margin: 0 0 0.375rem; font-weight: 500; font-size: 1.4375rem; letter-spacing: -0.01em; }
+.hello-text { margin: 0; color: var(--muted); font-size: 0.90625rem; line-height: 1.7; }
+.email-row { display: flex; flex-wrap: wrap; gap: 0.625rem; align-items: center; margin-top: 1.25rem; }
 .goal {
-  margin-top: 28px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center;
-  padding: 18px 20px; border-radius: var(--r-tile); border: 1px solid var(--line);
+  margin-top: 1.75rem; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center;
+  padding: 1.125rem 1.25rem; border-radius: var(--r-tile); border: 1px solid var(--line);
   text-decoration: none; color: var(--ink);
   transition: background-color .3s ease, border-color .3s ease, color .3s ease;
 }
-.goal svg { width: 28px; height: 28px; }
+.goal svg { width: 1.75rem; height: 1.75rem; }
 .goal .spark { fill: var(--muted); transition: fill .3s ease, transform .5s cubic-bezier(.2, .8, .2, 1); transform-origin: center; }
-.goal .k { font-size: 13.5px; }
-.goal .bar { display: block; height: 4px; border-radius: 4px; background: var(--line); margin-top: 8px; overflow: hidden; }
-.goal .bar i { display: block; height: 100%; width: 0; background: var(--muted); border-radius: 4px; transition: background-color .3s ease; }
-.goal .v { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; }
-.goal .cta { font-size: 13px; font-weight: 500; }
+.goal .k { font-size: 0.84375rem; display: block; text-wrap: balance; }
+.goal .bar { position: static; padding: 0; display: block; height: 0.25rem; border-radius: 0.25rem; background: var(--line); margin-top: 0.5rem; overflow: hidden; }
+.goal .bar i { display: block; height: 100%; width: 0; background: var(--muted); border-radius: 0.25rem; transition: background-color .3s ease; }
+.goal .v { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.375rem; }
+.goal .cta { font-size: 0.8125rem; font-weight: 500; }
 .goal:hover { background: var(--claude-deep); border-color: var(--claude-deep); color: #FFFFFF; }
 .goal:hover .spark { fill: #FFFFFF; transform: rotate(45deg); }
 .goal:hover .v { color: rgba(255, 255, 255, .8); }
 .goal:hover .bar { background: rgba(255, 255, 255, .25); }
 .goal:hover .bar i { background: #FFFFFF; }
 
-.foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 0.75rem; color: var(--muted); }
 
 /* ---------- Project sheet (dialog) ---------- */
 .sheet {
-  width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 48px);
+  width: min(35rem, calc(100vw - 2rem)); max-height: calc(100dvh - 3rem);
   padding: 0; border: 0; border-radius: var(--r-card);
   background: var(--card); color: var(--ink);
-  box-shadow: 0 40px 80px -30px rgba(10, 5, 40, 0.55);
+  box-shadow: 0 2.5rem 5rem -1.875rem rgba(10, 5, 40, 0.55);
 }
 .sheet::backdrop { background: var(--scrim); }
 .sheet[open] { animation: sheet-in .45s cubic-bezier(.2, .8, .2, 1); }
 .sheet[open]::backdrop { animation: fade .3s ease; }
-@keyframes sheet-in { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(1rem) scale(.97); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 .sheet-media { aspect-ratio: 16 / 9; background: var(--tile-a); overflow: hidden; }
-.sheet-media.has-phone { aspect-ratio: auto; height: 300px; display: flex; justify-content: center; padding-top: 32px; }
+.sheet-media.has-phone { aspect-ratio: auto; height: 18.75rem; display: flex; justify-content: center; padding-top: 2rem; }
 .sheet-media.has-phone.night { background: var(--build-night); }
 .sheet-media.has-phone.day { background: var(--build-day); }
-.sheet-media .device { width: 190px; height: fit-content; }
+.sheet-media .device { width: 11.875rem; height: fit-content; }
 .sheet-media img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
-.sheet-body { padding: 24px 28px 28px; }
-.sheet-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12.5px; color: var(--muted); }
-.sheet h2 { margin: 6px 0 0; font-weight: 500; font-size: 23px; letter-spacing: -0.01em; }
-.sheet p { margin: 12px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
-.sheet .note { font-size: 13.5px; }
-.sheet .links { margin-top: 20px; }
+.sheet-body { padding: 1.5rem 1.75rem 1.75rem; }
+.sheet-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; font-size: 0.78125rem; color: var(--muted); }
+.sheet h2 { margin: 0.375rem 0 0; font-weight: 500; font-size: 1.4375rem; letter-spacing: -0.01em; }
+.sheet p { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.90625rem; line-height: 1.7; }
+.sheet .note { font-size: 0.84375rem; }
+.sheet .links { margin-top: 1.25rem; }
 .close {
-  position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%;
+  position: absolute; top: 0.75rem; right: 0.75rem; width: 2.125rem; height: 2.125rem; border-radius: 50%;
   border: 0; background: rgba(0, 0, 0, 0.45); color: #FFFFFF; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
 }
@@ -512,19 +599,19 @@ section { scroll-margin-top: var(--edge); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 }
 @media (max-width: 860px) {
-  :root { --edge: 12px; --gap: 12px; }
-  .stack { margin-left: 0; padding: 0 12px 12px; }
+  :root { --edge: 0.75rem; --gap: 0.75rem; }
+  .stack { margin-left: 0; padding: 0 0.75rem 0.75rem; }
   .bar {
     display: flex; justify-content: space-between; align-items: center;
     position: sticky; top: 0; z-index: 20;
-    padding: 14px 6px; background: var(--frame); color: var(--side-ink);
+    padding: 0.875rem 0.375rem; background: var(--frame); color: var(--side-ink);
     transition: background-color .4s ease;
   }
   .icon-btn {
-    width: 40px; height: 40px; margin-right: -8px; border-radius: 50%; border: 0;
+    width: 2.5rem; height: 2.5rem; margin-right: -0.5rem; border-radius: 50%; border: 0;
     display: flex; align-items: center; justify-content: center;
     background: transparent; color: var(--side-ink); cursor: pointer;
   }
@@ -534,55 +621,56 @@ section { scroll-margin-top: var(--edge); }
   .side {
     position: fixed; z-index: 40; inset: 0; width: auto;
     overflow-y: auto; overscroll-behavior: contain;
-    padding: 64px 32px 28px;
+    padding: 4rem 2rem 1.75rem;
     background: var(--frame);
-    font-size: 17px;
+    font-size: 1.0625rem;
     opacity: 0; visibility: hidden;
     transition: opacity .3s ease, visibility 0s linear .3s, background-color .4s ease;
   }
-  .side-top, .side-bottom { transform: translateY(12px); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+  .side-top, .side-bottom { transform: translateY(0.75rem); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
   .menu-open .side { opacity: 1; visibility: visible; transition-delay: 0s; }
   .menu-open .side-top, .menu-open .side-bottom { transform: none; }
   .menu-open { overflow: hidden; }
   .side .me { display: none; }
-  .side-close { display: flex; position: absolute; top: 16px; right: 22px; margin: 0; }
-  .side-top { gap: 34px; }
-  section { scroll-margin-top: 76px; }
-  .group-label { font-size: 13px; margin-bottom: 10px; }
-  .nav-link { padding: 10px 8px; gap: 14px; }
-  .nav-link svg { width: 18px; height: 18px; }
-  .count { font-size: 12px; min-width: 22px; height: 22px; }
-  .side-bottom { gap: 20px; padding-top: 32px; }
-  .side-links { flex-direction: column; gap: 18px; font-size: 15px; }
+  .side-close { display: flex; position: absolute; top: 1rem; right: 1.375rem; margin: 0; }
+  .side-top { gap: 2.125rem; }
+  section { scroll-margin-top: 4.75rem; }
+  .group-label { font-size: 0.8125rem; margin-bottom: 0.625rem; }
+  .nav-link { padding: 0.625rem 0.5rem; gap: 0.875rem; }
+  .nav-link svg { width: 1.125rem; height: 1.125rem; }
+  .count { font-size: 0.75rem; min-width: 1.375rem; height: 1.375rem; }
+  .side-bottom { gap: 1.25rem; padding-top: 2rem; }
+  .side-links { flex-direction: column; gap: 1.125rem; font-size: 0.9375rem; }
   .themes { display: none; }
   .theme-cycle {
-    display: flex; justify-content: center; align-items: center; gap: 10px;
-    width: 100%; padding: 16px 0; border: 0; border-radius: 14px;
-    background: var(--side-fill); color: var(--side-ink); font-size: 14px; cursor: pointer;
+    display: flex; justify-content: center; align-items: center; gap: 0.625rem;
+    width: 100%; padding: 1rem 0; border: 0; border-radius: 0.875rem;
+    background: var(--side-fill); color: var(--side-ink); font-size: 0.875rem; cursor: pointer;
   }
-  .theme-cycle svg { width: 18px; height: 18px; }
+  .theme-cycle svg { width: 1.125rem; height: 1.125rem; }
 
-  .card { border-radius: 16px; }
-  .full { padding: 32px 22px; }
+  .card { border-radius: 1rem; }
+  .full { padding: 2rem 1.375rem; }
   .card.intro { height: auto; }
-  .card.intro .full { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 8px; padding: 10px; }
-  .intro-copy { padding: 26px 14px 18px; gap: 18px; }
-  .intro-copy h1 { font-size: 28px; }
+  .card.intro .full { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 0.5rem; padding: 0.625rem; }
+  .intro-copy { padding: 1.625rem 0.875rem 1.125rem; gap: 1.125rem; }
+  .intro-copy h1 { font-size: 1.75rem; }
   .nudge { display: none; }
-  .chat { height: 500px; }
+  .chat { height: 31.25rem; }
   .card.tall { height: auto; }
-  .hero h1 { font-size: 21px; }
-  .tiles, #building .tiles { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .hero h1 { font-size: 1.3125rem; }
+  .tiles, #building .tiles { grid-template-columns: minmax(0, 1fr); gap: 0.875rem; }
   .tall .tile { height: auto; aspect-ratio: 4 / 3; }
   #building .tile { aspect-ratio: 4 / 4.4; }
   .tile.build .rise { width: 46%; top: 30%; }
-  .hire .full { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .hire .full { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   .tile:hover .shot { transform: translate(-50%, -50%); }
+  .stamp-spot:hover .peel { transform: rotate(4deg); }
 }
 </style>
 </head>
@@ -670,9 +758,15 @@ section { scroll-margin-top: var(--edge); }
 
   <section class="card slot" id="story" aria-labelledby="story-title" data-sec="story">
     <div class="full">
-      <div class="sec-head"><h2 id="story-title">How I got here</h2></div>
+      <div class="lt-head"><div class="sec-head"><h2 id="story-title">How I got here</h2></div></div>
       <ol class="path" id="path"></ol>
+      <div class="lt-foot">
+        <p><span>Port, then freelance motion,</span> now building my own apps</p>
+        <span class="post-spot" id="postmark" aria-hidden="true"><svg class="postmark" viewBox="0 0 150 66"><circle cx="33" cy="33" r="30"/><circle cx="33" cy="33" r="22"/><path d="M66 18q10-8 20 0t20 0t20 0t20 0"/><path d="M69 28q10-8 20 0t20 0t20 0t20 0"/><path d="M69 38q10-8 20 0t20 0t20 0t20 0"/><path d="M66 48q10-8 20 0t20 0t20 0t20 0"/></svg></span>
+        <span class="stamp-spot" aria-hidden="true"><span class="peel"><span class="stamp"><img src="avatar.webp" alt=""></span></span></span>
+      </div>
     </div>
+    <button class="unfold" id="unfold" type="button">Unfold the letter</button>
   </section>
 
   <!-- The last two scroll together and never close -->
@@ -821,7 +915,7 @@ const SITE = {
     if (!root.classList.contains("rv-pre")) { typeNow(); talkOn(); return { typing, opened }; }
 
     const OUT = "cubic-bezier(.22, 1, .36, 1)", INOUT = "cubic-bezier(.7, 0, .15, 1)";
-    const BUBBLE = "18px 18px 18px 4px";
+    const BUBBLE = "1.125rem 1.125rem 1.125rem .25rem";
     const card = $("top"), thread = $("thread"), h1 = card.querySelector("h1"), title = h1.textContent;
     const copy = [h1, $("intro"), card.querySelector(".nudge")];
     const side = [...document.querySelectorAll(".side .me, .side .group, .side .side-bottom, .bar")];
@@ -905,7 +999,7 @@ const SITE = {
       await wait(760);
       if (done) return;
       drop(widen);
-      play(card, [{ clipPath: s1, translate: t1 }, { clipPath: "inset(0px 0px 0px 0px round 18px)", translate: "0px 0px" }], 1000, INOUT);
+      play(card, [{ clipPath: s1, translate: t1 }, { clipPath: "inset(0px 0px 0px 0px round 1.125rem)", translate: "0px 0px" }], 1000, INOUT);
       waiting.forEach(drop);
       headline(480);
       fadeIn(copy[1], "0 10px", 700);
@@ -1003,7 +1097,7 @@ const SITE = {
       const cs = getComputedStyle(msg);
       Object.assign(f.style, {
         transform: `translate(${to.right - from.right}px, ${to.top + to.height / 2 - (from.top + from.height / 2)}px)`,
-        backgroundColor: cs.backgroundColor, color: cs.color, borderColor: "transparent", borderRadius: "18px 18px 4px 18px"
+        backgroundColor: cs.backgroundColor, color: cs.color, borderColor: "transparent", borderRadius: "1.125rem 1.125rem .25rem 1.125rem"
       });
       await wait(460);
       msg.style.visibility = ""; f.remove();
@@ -1177,59 +1271,215 @@ const SITE = {
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-  const px = (name) => parseFloat(getComputedStyle(root).getPropertyValue(name));
+  /* U is how much the page has grown on a big screen (1 to 1.25): fixed numbers below are multiplied by it */
+  let U = 1;
+  const px = (name) => { const v = getComputedStyle(root).getPropertyValue(name).trim(); return parseFloat(v) * (v.endsWith("rem") ? 16 * U : 1); };
   const parts = slots.map((s) => ({
     phones: [...s.querySelectorAll(".tile.build .rise")],
     full: s.classList.contains("card") ? s.querySelector(":scope > .full") : null
   }));
 
-  let on = false, raf = 0, EDGE, GAP, H, flow, stick, PAD = 0;
+  let on = false, raf = 0, EDGE, GAP, H, flow, stick, PAD = 0, rests = [], MINI = 0;
+  const story = slots.findIndex((s) => s.id === "story"), endEl = slots[slots.length - 1];
+  const letter = slots[story], head = letter.querySelector(".lt-head"), foot = letter.querySelector(".lt-foot");
+  const list = $("path"), folds = [...list.children], unfold = $("unfold");
+  /* Decide how the page ends. The last containers sit on the bottom line, and whatever is left
+     above them becomes the collapsed version of "How I got here" (between 104 and 212px tall). */
+  function fitEnd() {
+    const root = slots[story], frame = innerHeight - 2 * EDGE - GAP;
+    endEl.classList.remove("tight"); endEl.style.minHeight = "";
+    let left = frame - endEl.offsetHeight;
+    if (left < 196 * U) { endEl.classList.add("tight"); left = frame - endEl.offsetHeight; }
+    MINI = 0;
+    if (left < 104 * U) {                                          /* short window: close it fully, and let the end fill the frame */
+      endEl.classList.remove("tight");
+      endEl.style.minHeight = (frame + GAP) + "px";
+    }
+    else {
+      const full = root.offsetHeight, keep = left >= full ? full : Math.min(left, 212 * U);
+      if (keep < left) endEl.style.minHeight = (frame - keep) + "px";
+      if (keep < full) MINI = keep;
+    }
+    /* the stamped strip fills what is left under the title, or covers the title when there is little room */
+    const under = MINI - head.offsetHeight, roomy = under >= 88 * U;
+    root.classList.toggle("short", MINI > 0 && !roomy);
+    root.style.setProperty("--foot", (!MINI ? 110 * U : roomy ? Math.min(under, 130 * U) : MINI) + "px");
+    return left >= 104 * U;
+  }
+  /* ---------- The letter ----------
+     v is how tall the container is right now. The strip sits on its bottom edge, the title on its
+     top edge, and the four parts share whatever is left: they tilt away and back, in a zigzag. */
+  let L = null, wasV = -1;
+  function measureLetter() {
+    const hs = folds.map((f) => f.offsetHeight), sum = hs.reduce((a, b) => a + b, 0);
+    L = { hs, sum, head: head.offsetHeight, foot: foot.offsetHeight, low: hs[2] + hs[3], mean: sum / 4 };
+    wasV = -1;
+  }
+  function foldLetter(v, fade) {
+    parts[story].full.style.cssText = `opacity:${fade.toFixed(3)}`;
+    if (Math.abs(v - wasV) < 0.05) return;
+    wasV = v;
+    const space = clamp(v - L.head - L.foot, 0, L.sum), t = 1 - space / L.sum;
+    const flat = t < 0.0005, shut = v <= MINI + 1 && MINI > 0;
+    letter.classList.toggle("folding", !flat);
+    letter.classList.toggle("shut", shut);
+    foot.style.transform = flat ? "" : `translate3d(0, ${(v - L.foot - L.head - L.sum).toFixed(2)}px, 0)`;
+    /* the lower pair leads a little, the upper pair catches up: both close at the same moment */
+    const b = 1 - Math.pow(1 - t, 1.25), a = clamp((L.sum * t - L.low * b) / (L.sum - L.low), 0, 1);
+    list.style.perspective = flat ? "" : `${1900 * U}px`;
+    list.style.perspectiveOrigin = `50% ${(space / 2).toFixed(1)}px`;
+    list.style.pointerEvents = t > 0.15 ? "none" : "";
+    list.style.visibility = t > 0.998 ? "hidden" : "";
+    let y = 0, natural = 0;
+    folds.forEach((f, i) => {
+      const h = L.hs[i], c = 1 - (i < 2 ? a : b), tilt = Math.sqrt(Math.max(0, 1 - c * c)), deep = L.mean * tilt, away = i % 2 === 0;
+      f.style.transform = flat ? "" : `matrix3d(1,0,0,0,0,${((h * c + 1.5 * tilt) / h).toFixed(5)},${((away ? -deep : deep) / h).toFixed(5)},0,0,0,1,0,0,${(y - natural).toFixed(3)},${(away ? 0 : -deep).toFixed(3)},1)`;
+      f.style.setProperty("--sh", (0.34 * tilt).toFixed(3));
+      y += h * c; natural += h;
+    });
+    const near = smooth(0.75, 1, t);
+    foot.style.setProperty("--sh", (0.2 * smooth(0, 0.4, t) * (1 - 0.55 * near)).toFixed(3));
+    const hint = MINI ? 1 - smooth(MINI, MINI + 60 * U, v) : 0;
+    unfold.style.opacity = hint.toFixed(3);
+    unfold.style.visibility = hint > 0.05 ? "visible" : "hidden";
+  }
+  /* ---------- The postmark lines ----------
+     On hover one wave rolls through the four lines, the way a flag moves. Their left ends stay
+     attached to the circle, and the wave swells from nothing and fades to nothing, so the first and
+     last frames are the drawing itself. One wave per hover; leaving early lets it finish. */
+  const WAVE = { ms: 2000, tall: 2.8, long: 84, rolls: 1.25, lag: 0.03 };
+  const RAYS = [[66, 18], [69, 28], [69, 38], [66, 48]];
+  function rayAt(i, t) {               /* t: 0 to 1 through the wave */
+    const [x0, y0] = RAYS[i], q = clamp((t - i * WAVE.lag) / (1 - 3 * WAVE.lag), 0, 1);
+    const swell = WAVE.tall * Math.sin(Math.PI * q) ** 2;
+    let d = "";
+    for (let x = 0; x <= 80; x += 2) {
+      const u = (x % 20) / 20, up = Math.floor(x / 20) % 2 ? 1 : -1;
+      const y = up * 16 * u * (1 - u) + swell * smooth(0, 34, x) * Math.sin(2 * Math.PI * (x / WAVE.long - q * WAVE.rolls));
+      d += (x ? "L" : "M") + (x0 + x) + " " + (y0 + y).toFixed(2);
+    }
+    return d;
+  }
+  const post = $("postmark"), rays = [...post.querySelectorAll("path")], still = rays.map((p) => p.getAttribute("d"));
+  let waving = false;
+  post.addEventListener("pointerenter", (e) => {
+    if (waving || calm.matches || e.pointerType === "touch") return;
+    waving = true;
+    const t0 = performance.now();
+    requestAnimationFrame(function roll(now) {
+      const t = (now - t0) / WAVE.ms;
+      rays.forEach((p, i) => p.setAttribute("d", t < 1 ? rayAt(i, Math.max(0, t)) : still[i]));
+      if (t < 1) requestAnimationFrame(roll); else waving = false;
+    });
+  });
+  letter.addEventListener("click", () => { if (on && letter.classList.contains("shut")) openAt(story); });
+
   function measure() {
-    EDGE = px("--edge"); GAP = px("--gap");
-    slots.forEach((s) => { s.style.transform = ""; s.style.clipPath = ""; });
+    U = parseFloat(getComputedStyle(root).fontSize) / 16; EDGE = px("--edge"); GAP = px("--gap");
+    slots.forEach((s) => { s.style.transform = ""; s.style.clipPath = ""; s.style.top = ""; });
     $("stack").style.paddingBottom = "";
+    const seated = fitEnd();
+    folds.forEach((f) => { f.style.transform = ""; });
     H = slots.map((s) => s.offsetHeight);
+    measureLetter();
     let y = $("stack").getBoundingClientRect().top + scrollY + EDGE;
     flow = slots.map((s, i) => { const v = y; y += H[i] + GAP; return v; });
-    stick = slots.map(() => EDGE);
-    /* If the page would end with only a sliver of the second-last container showing,
-       add just enough room at the bottom for it to close fully. */
-    const n = slots.length, left = innerHeight - EDGE - H[n - 1] - GAP - EDGE;
-    PAD = left > 0 && left < 160 ? left : 0;
+    /* a container taller than the frame is allowed to scroll to its own bottom before it closes */
+    stick = slots.map((s, i) => Math.min(EDGE, innerHeight - EDGE - H[i]));
+    slots.forEach((s, i) => { s.style.top = stick[i] + "px"; });
+    /* Only when there is no room for the collapsed version: let the last container reach the top line. */
+    const n = slots.length;
+    PAD = seated ? 0 : Math.max(0, innerHeight - EDGE - H[n - 1] - EDGE);
     $("stack").style.paddingBottom = (EDGE + PAD) + "px";
+    /* resting places: every spot where a container is fully open and lined up */
+    rests = [];
+    slots.forEach((s, i) => {
+      rests.push({ y: Math.max(0, flow[i] - EDGE), free: stick[i] < EDGE });
+      if (stick[i] < EDGE) rests.push({ y: flow[i] - stick[i], free: false });
+    });
+    rests.forEach((r) => { r.y = Math.min(r.y, maxScroll()); });
+    rests = rests.filter((r, i) => !i || r.y > rests[i - 1].y + 1);
   }
-  /* ---------- Smooth scrolling ----------
-     The wheel or trackpad sets a target, and the page glides toward it a little
-     each frame, so a fast flick eases in instead of jumping between positions. */
-  const EASE = 0.09;                 /* lower = softer, longer glide */
-  let target = scrollY, current = scrollY, gliding = false;
+  /* ---------- Smooth scrolling that settles ----------
+     The wheel or trackpad moves a target and the page follows it on a soft spring.
+     When the fingers stop, the target moves to the nearest resting place. The spring
+     keeps its speed, so this feels like one movement and not a second one. */
+  const FOLLOW = 11;                 /* how closely the page follows the fingers */
+  const SETTLE = 7;                  /* lower = softer landing */
+  const COMMIT = 0.12;               /* scroll this much of the way and it carries on, less and it goes back */
+  const PAUSE = 110;                 /* ms without scrolling before it settles */
+  let target = scrollY, current = scrollY, speed = 0, gliding = false, pull = FOLLOW, last = 0;
+  let timer = 0, dir = 0, peak = 0, lastWheel = 0, byHand = false;
   const maxScroll = () => root.scrollHeight - innerHeight;
-  const glideTo = (y) => {
-    if (!gliding) current = target = scrollY;
+  const glideTo = (y, k) => {
+    if (!gliding) { current = scrollY; speed = 0; last = performance.now(); }
     target = clamp(y, 0, maxScroll());
+    pull = k;
     gliding = true;
   };
+  function settle() {
+    const y = gliding ? target : scrollY;
+    let i = 0;
+    while (i < rests.length - 1 && rests[i + 1].y <= y) i++;
+    const a = rests[i], b = rests[i + 1];
+    if (!b) return glideTo(a.y, SETTLE);
+    if (a.free) return;              /* reading inside a tall container: leave it alone */
+    const f = (y - a.y) / Math.max(1, b.y - a.y);
+    glideTo(f > (dir > 0 ? COMMIT : dir < 0 ? 1 - COMMIT : 0.5) ? b.y : a.y, SETTLE);
+  }
+  function step(d) {                 /* keyboard: one container at a time */
+    const y = gliding ? target : scrollY;
+    const next = d > 0 ? rests.find((r) => r.y > y + 2) : [...rests].reverse().find((r) => r.y < y - 2);
+    if (next) glideTo(next.y, SETTLE);
+  }
   addEventListener("wheel", (e) => {
     if (!on || e.ctrlKey || e.defaultPrevented || document.querySelector("dialog[open]")) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; /* sideways swipes stay native */
     const inner = e.target.closest && e.target.closest(".thread");
     if (inner && (e.deltaY < 0 ? inner.scrollTop > 0 : inner.scrollTop + inner.clientHeight < inner.scrollHeight - 1)) return; /* the chat scrolls itself */
     e.preventDefault();
-    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
-    glideTo((gliding ? target : scrollY) + e.deltaY * unit);
+    const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+    if (!d) return;
+    const now = performance.now();
+    if (now - lastWheel > 150 || Math.sign(d) !== dir) peak = 0;
+    lastWheel = now; dir = Math.sign(d);
+    peak = Math.max(peak, Math.abs(d));
+    /* a trackpad keeps sending a long fading tail after a flick: ignore it so the landing starts sooner */
+    if (peak > 30 && Math.abs(d) < peak * 0.12) return;
+    glideTo((gliding ? target : scrollY) + d, FOLLOW);
+    clearTimeout(timer);
+    timer = setTimeout(settle, PAUSE);
   }, { passive: false });
-  /* keyboard and scrollbar drags take over from a glide in progress */
   addEventListener("keydown", (e) => {
-    if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) gliding = false;
+    if (!on || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || document.querySelector("dialog[open]")) return;
+    if (e.target.closest && e.target.closest("input, textarea, select, .thread")) return;
+    if (e.key === " " && e.target.closest && e.target.closest("button, a")) return;
+    const d = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, " ": e.shiftKey ? -1 : 1 }[e.key];
+    if (d) step(d);
+    else if (e.key === "Home") glideTo(0, SETTLE);
+    else if (e.key === "End") glideTo(maxScroll(), SETTLE);
+    else return;
+    e.preventDefault();
+    clearTimeout(timer);
   });
-  addEventListener("pointerdown", () => { gliding = false; });
+  /* scrollbar drags and touch screens scroll natively, then settle once they stop */
+  addEventListener("pointerdown", (e) => {
+    byHand = true;
+    if (e.pointerType === "touch" || e.target === root) { gliding = false; clearTimeout(timer); }
+  });
+  addEventListener("scrollend", () => { if (on && byHand && !gliding) { byHand = false; dir = 0; settle(); } });
   function glideStep() {
     if (!gliding) return;
-    current += (target - current) * EASE;
-    if (Math.abs(target - current) < 0.4) { current = target; gliding = false; }
+    const now = performance.now(), dt = Math.min(0.034, (now - last) / 1000);
+    last = now;
+    /* critically damped spring: no bounce, no sudden start */
+    const x = current - target, c = (speed + pull * x) * dt, k = Math.exp(-pull * dt);
+    current = target + (x + c) * k;
+    speed = (speed - pull * c) * k;
+    if (Math.abs(target - current) < 0.3 && Math.abs(speed) < 4) { current = target; speed = 0; gliding = false; }
     scrollTo({ top: current, behavior: "instant" });
   }
-  const openAt = (i) => glideTo(flow[i] - stick[i]);
+  const openAt = (i) => { clearTimeout(timer); glideTo(flow[i] - EDGE, SETTLE); };
 
   function frame() {
     glideStep();
@@ -1240,39 +1490,61 @@ const SITE = {
     /* each container is pushed shut by the next one: visible height goes all the way to 0 */
     const vis = H.slice();
     for (let k = 0; k < n - 1; k++) vis[k] = clamp(top[k + 1] - GAP - stick[k], 0, H[k]);
+    /* and the mirror image: a new container opens from 0 at the bottom edge of the frame.
+       Its top edge rises with the scroll while its bottom stays on the line until it is fully open. */
+    const line = vh - EDGE;
+    const room = line - EDGE;              /* the most a container can ever show */
+    const shown = slots.map((s, i) => i === 0 ? H[i] : clamp(line - top[i], 0, H[i]));
     let active = -1;
     slots.forEach((s, j) => {
-      /* how far a rising container has come up the screen: 0 entering, 1 in place */
-      const rise = smooth(0, 1, (vh - top[j]) / Math.max(1, vh - stick[j]));
-      const grow = 0.965 + 0.035 * rise;
-      s.style.transform = `scale(${grow.toFixed(4)})`;
-      s.style.visibility = vis[j] < 1 ? "hidden" : "";
-      if (j < n - 1) s.style.clipPath = `inset(0 0 ${(H[j] - vis[j]).toFixed(1)}px 0 round var(--r-card))`;
+      let v = vis[j];
+      if (j === story) {
+        /* a letter taller than the window was read down to its end: bring its top edge back into view as it folds */
+        const over = EDGE - stick[j], slide = over > 0 ? over * smooth(0, 1, (H[j] - v) / Math.max(1, H[j] - MINI - over)) : 0;
+        s.style.transform = slide ? `translate3d(0, ${slide.toFixed(2)}px, 0)` : "";
+        v = Math.max(0, v - slide);
+      }
+      const see = Math.min(v, shown[j]);
+      s.style.visibility = see < 1 ? "hidden" : "";
+      if (parts[j].full) s.style.clipPath = `inset(0 0 ${(H[j] - see).toFixed(1)}px 0 round var(--r-card))`;
 
-      const r = vis[j] / Math.max(1, H[j]); /* 1 open, 0 gone */
+      /* 1 open, 0 closed: the same number drives the way in and the way out */
+      const r = j === 0 ? vis[j] / Math.max(1, H[j]) : Math.min(vis[j] / Math.max(1, H[j]), shown[j] / Math.max(1, Math.min(H[j], room)));
       const p = parts[j];
-      const fo = smooth(0.12, 0.55, r); /* content fades out in the last part of the close */
-      const wake = 0.25 + 0.75 * rise; /* rising content sharpens as it arrives */
-      const fullTargets = p.full ? [p.full] : [...s.querySelectorAll(":scope > .card > .full")];
+      /* content fades out in the last part of the close, and is readable as soon as a new container peeks in */
+      const fo = Math.min(smooth(0.12, 0.55, vis[j] / Math.max(1, H[j])), smooth(10, 95, shown[j]));
+      /* the last slot holds two containers, so each of them opens on its own */
+      if (!p.full) {
+        s.querySelectorAll(":scope > .card").forEach((c) => {
+          const h = c.offsetHeight, v = clamp(line - top[j] - c.offsetTop, 0, h), q = v / Math.max(1, h), show = smooth(10, 95, v), f = c.querySelector(":scope > .full");
+          c.style.visibility = v < 1 ? "hidden" : "";
+          c.style.clipPath = v >= h ? "" : `inset(0 0 ${(h - v).toFixed(1)}px 0 round var(--r-card))`;
+          f.style.opacity = show.toFixed(3);
+          f.style.transformOrigin = "50% 0";
+          f.style.transform = `translate3d(0, ${((1 - show) * -12).toFixed(1)}px, 0) scale(${(0.9 + 0.1 * smooth(0.5, 1, q)).toFixed(4)})`;
+        });
+      }
+      const fullTargets = p.full ? [p.full] : [];
       /* the inside shrinks with the container (toward its top edge) and grows in as it arrives */
-      const inner = (0.9 + 0.1 * smooth(0.5, 1, r)) * (0.96 + 0.04 * rise);
+      const inner = 0.9 + 0.1 * smooth(0.5, 1, r);
       fullTargets.forEach((f) => {
-        f.style.opacity = (fo * wake).toFixed(3);
+        f.style.opacity = fo.toFixed(3);
         f.style.transformOrigin = "50% 0";
-        f.style.transform = `translate3d(0, ${((1 - fo) * -12 + (1 - rise) * 28).toFixed(1)}px, 0) scale(${inner.toFixed(4)})`;
+        f.style.transform = `translate3d(0, ${((1 - fo) * -12).toFixed(1)}px, 0) scale(${inner.toFixed(4)})`;
         f.style.pointerEvents = fo > 0.5 ? "" : "none";
       });
+      if (j === story) foldLetter(v, smooth(10, 95, shown[j]));
       /* Currently building: phones rise up into their cards on arrival and sink back in as it closes */
       if (p.phones.length) {
         const keep = smooth(0.58, 1, r);
-        const sink = (1 - keep) * 140 + (1 - rise) * 90;
+        const sink = (1 - keep) * 140 * U;
         p.phones.forEach((ph, k) => {
-          ph.style.setProperty("--sink", (sink + (1 - keep) * k * 30).toFixed(1) + "px");
+          ph.style.setProperty("--sink", (sink + (1 - keep) * k * 30 * U).toFixed(1) + "px");
           ph.style.setProperty("--shrink", (0.84 + 0.16 * keep).toFixed(4));
         });
       }
       /* the sidebar follows the container that is taking over */
-      if (top[j] < vh * 0.55) active = j;
+      if (j === 0 || vis[j - 1] < H[j - 1] * 0.5) active = j;
     });
     const sec = active > 0 ? slots[active].dataset.sec : null;
     links.forEach((l) => l.toggleAttribute("aria-current", false));
@@ -1283,11 +1555,15 @@ const SITE = {
 
   function clear() {
     slots.forEach((s, j) => {
-      s.style.transform = s.style.clipPath = s.style.opacity = s.style.visibility = "";
+      s.style.transform = s.style.clipPath = s.style.opacity = s.style.visibility = s.style.top = s.style.minHeight = "";
+      s.classList.remove("folding", "shut", "short", "tight");
       $("stack").style.paddingBottom = "";
-      s.querySelectorAll(".full").forEach((el) => { el.style.opacity = el.style.transform = el.style.pointerEvents = ""; });
+      s.querySelectorAll(":scope > .card").forEach((el) => { el.style.clipPath = el.style.visibility = ""; });
+      s.querySelectorAll(".full").forEach((el) => { el.style.opacity = el.style.transform = el.style.pointerEvents = el.style.visibility = ""; });
       s.querySelectorAll(".rise").forEach((el) => { el.style.removeProperty("--sink"); el.style.removeProperty("--shrink"); });
     });
+    letter.style.removeProperty("--foot");
+    [list, foot, unfold, ...folds].forEach((el) => el.removeAttribute("style"));
   }
   function setup() {
     const want = wide.matches && !calm.matches;
@@ -1321,7 +1597,13 @@ const SITE = {
     if (l) l.setAttribute("aria-current", "true");
   }
   addEventListener("scroll", markActive, { passive: true });
-  addEventListener("resize", setup);
+  addEventListener("resize", () => {
+    /* stay on the same container when the window changes size */
+    let i = 0;
+    if (on && rests.length) rests.forEach((r, k) => { if (Math.abs(r.y - scrollY) < Math.abs(rests[i].y - scrollY)) i = k; });
+    setup();
+    if (on && rests[i]) { gliding = false; scrollTo({ top: rests[i].y, behavior: "instant" }); }
+  });
   wide.addEventListener("change", setup);
   calm.addEventListener("change", setup);
   if (document.readyState === "complete") setup(); else addEventListener("load", setup);
