@@ -68,8 +68,6 @@
   --pill: rgba(255, 255, 255, 0.14);
   --shadow: 0 1.5rem 3.75rem -2rem rgba(30, 10, 90, 0.45);
   --scrim: rgba(18, 12, 40, 0.5);
-  --claude: #D97757;
-  --claude-deep: #B85433;
   --focus: #FFFFFF;
   --focus-card: #5534D6;
 
@@ -551,15 +549,19 @@ section { scroll-margin-top: var(--edge); }
 .goal svg { width: 1.75rem; height: 1.75rem; }
 .goal .spark { fill: var(--muted); transition: fill .3s ease, transform .5s cubic-bezier(.2, .8, .2, 1); transform-origin: center; }
 .goal .k { font-size: 0.84375rem; display: block; text-wrap: balance; }
-.goal .bar { position: static; padding: 0; display: block; height: 0.25rem; border-radius: 0.25rem; background: var(--line); margin-top: 0.5rem; overflow: hidden; }
+.goal .bar { position: static; padding: 0; display: block; height: 0.25rem; border-radius: 0.25rem; background: var(--line); margin-top: 0.5rem; overflow: hidden; transition: background-color .3s ease; }
 .goal .bar i { display: block; height: 100%; width: 0; background: var(--muted); border-radius: 0.25rem; transition: background-color .3s ease; }
 .goal .v { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.375rem; }
-.goal .cta { font-size: 0.8125rem; font-weight: 500; }
-.goal:hover { background: var(--claude-deep); border-color: var(--claude-deep); color: #FFFFFF; }
-.goal:hover .spark { fill: #FFFFFF; transform: rotate(45deg); }
-.goal:hover .v { color: rgba(255, 255, 255, .8); }
-.goal:hover .bar { background: rgba(255, 255, 255, .25); }
-.goal:hover .bar i { background: #FFFFFF; }
+.goal .cta { font-size: 0.8125rem; font-weight: 500; padding: 0.5rem 0.875rem; border-radius: 0.625rem; box-shadow: inset 0 0 0 1px var(--line); transition: background-color .25s ease, color .25s ease, box-shadow .25s ease, transform .15s ease; }
+/* hover: the card only takes a soft tint; the star and the button carry the colour */
+@media (hover: hover) and (pointer: fine) {
+  .goal:hover { background: var(--chat-bg); border-color: color-mix(in srgb, var(--accent) 28%, var(--line)); }
+  .goal:hover .spark { fill: var(--accent); transform: rotate(90deg) scale(1.12); }
+  .goal:hover .bar { background: color-mix(in srgb, var(--accent) 20%, var(--line)); }
+  .goal:hover .bar i { background: var(--accent); }
+  .goal:hover .cta { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+}
+.goal:active .cta { transform: scale(.97); }
 
 .foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 0.75rem; color: var(--muted); }
 
@@ -672,6 +674,24 @@ section { scroll-margin-top: var(--edge); }
   .tile:hover .shot { transform: translate(-50%, -50%); }
   .stamp-spot:hover .peel { transform: rotate(4deg); }
 }
+
+/* ---------- Page transition ----------
+   The menu stays still. The old page fades; clicking the goal card grows it into the Support page. */
+@view-transition { navigation: auto; }
+:root { view-transition-name: none; }
+.side { view-transition-name: side; }
+.stack { view-transition-name: home; }
+::view-transition-old(side) { display: none; }
+::view-transition-new(side) { animation: none; }
+::view-transition-old(home), ::view-transition-old(support) { animation: page-out .22s ease both; }
+::view-transition-new(home) { animation: page-in .4s .1s ease both; }
+::view-transition-new(support) { animation: none; }
+::view-transition-group(ask) { z-index: 2; animation-duration: .65s; animation-timing-function: cubic-bezier(.32, .72, 0, 1); }
+::view-transition-image-pair(ask) { overflow: clip; border-radius: 1.125rem; }
+::view-transition-old(ask), ::view-transition-new(ask) { height: 100%; width: 100%; object-fit: cover; object-position: 0 0; animation-duration: .3s; }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -790,7 +810,7 @@ section { scroll-margin-top: var(--edge); }
         </div>
         <a class="goal" href="support.html">
           <svg viewBox="0 0 100 100" aria-hidden="true"><path class="spark" d="M50 8 C53 36 64 47 92 50 C64 53 53 64 50 92 C47 64 36 53 8 50 C36 47 47 36 50 8Z"/></svg>
-          <span><span class="k">Like what I build? Help fund <span id="gm-month">this month</span>’s Claude.</span><span class="bar"><i id="gm-fill"></i></span><span class="v" id="gm-v"></span></span>
+          <span><span class="k">Like what I build? Help me get my apps on Google Play.</span><span class="bar"><i id="gm-fill"></i></span><span class="v" id="gm-v"></span></span>
           <span class="cta">Support</span>
         </a>
         <footer class="foot">
@@ -1188,13 +1208,12 @@ const SITE = {
     setTimeout(() => { $("copy-email").textContent = "Copy address"; }, 2000);
   });
 
-  /* Claude goal */
-  const g = window.CLAUDE_GOAL;
+  /* Support goal */
+  const g = window.SUPPORT_GOAL;
   if (g) {
     const inr = (n) => "₹" + n.toLocaleString("en-IN");
-    $("gm-month").textContent = new Date().toLocaleString("en-US", { month: "long" });
     $("gm-fill").style.width = Math.min(100, (g.raised / g.target) * 100) + "%";
-    $("gm-v").textContent = `${inr(g.raised)} of ${inr(g.target)} this month`;
+    $("gm-v").textContent = `${inr(g.raised)} of ${inr(g.target)}`;
   }
 
   /* Project sheet */
@@ -1219,6 +1238,15 @@ const SITE = {
   });
   $("sheet-close").addEventListener("click", () => sheet.close());
   sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
+
+  /* The goal card grows into the Support page (see "Page transition" in the styles) */
+  const goal = document.querySelector(".goal");
+  goal.addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; /* opening in a new tab */
+    goal.style.viewTransitionName = "ask";
+    try { sessionStorage.setItem("airy-from-goal", "1"); } catch (err) {}
+  });
+  addEventListener("pageshow", () => { goal.style.viewTransitionName = ""; });
 
   /* Theme */
   const btns = document.querySelectorAll("[data-theme-btn]");
@@ -1606,7 +1634,20 @@ const SITE = {
   });
   wide.addEventListener("change", setup);
   calm.addEventListener("change", setup);
-  if (document.readyState === "complete") setup(); else addEventListener("load", setup);
+  /* Arriving from another page with a link like ./#built: start on that container.
+     The browser's own jump doesn't know that containers close, so it lands too far down. */
+  function start() {
+    setup();
+    if (!on || !location.hash) return;
+    const nav = performance.getEntriesByType("navigation")[0];
+    if (nav && nav.type !== "navigate") return; /* reload and back keep their place */
+    const target = document.getElementById(location.hash.slice(1));
+    const i = target ? slots.indexOf(target.closest(".slot")) : -1;
+    const jump = () => { if (rests[i]) scrollTo({ top: rests[i].y, behavior: "instant" }); };
+    jump();
+    requestAnimationFrame(jump); /* once more, after the browser's own jump */
+  }
+  if (document.readyState === "complete") start(); else addEventListener("load", start);
   if (document.fonts) document.fonts.ready.then(() => { if (on) measure(); });
 })();
 </script>
