@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rahul Gaikar, product designer who builds</title>
-<meta name="description" content="Rahul Gaikar is a product designer who builds. Apps, experiments, templates, and motion work, all in one place.">
-<meta property="og:title" content="Rahul Gaikar, product designer who builds">
-<meta property="og:site_name" content="Rahul Builds">
+<title>By Gaikar: Rahul Gaikar, product designer who builds</title>
+<meta name="description" content="By Gaikar is the work of Rahul Gaikar, a product designer who builds. Apps, experiments, templates, and motion work, all in one place.">
+<meta property="og:title" content="By Gaikar: Rahul Gaikar, product designer who builds">
+<meta property="og:site_name" content="By Gaikar">
 <meta property="og:description" content="Apps, experiments, templates, and motion work, all in one place.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
@@ -321,6 +321,8 @@ section { scroll-margin-top: var(--edge); }
 .tall .tiles { flex: 1; min-height: 0; grid-auto-rows: minmax(0, 1fr); gap: 1.125rem; }
 .tall .tiles li { min-height: 0; }
 .tall .tile { height: 100%; aspect-ratio: auto; }
+/* sized by the card's height, so the picture never covers the name */
+@media (min-width: 861px) { #built.tall .tile .shot { top: 38.5%; width: auto; height: 63%; max-width: 62%; } }
 #building .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #building .tile .shot { width: 62%; aspect-ratio: 16 / 10; top: 42%; }
 
@@ -698,7 +700,7 @@ section { scroll-margin-top: var(--edge); }
 
 <!-- Phone top bar -->
 <header class="bar">
-  <a class="me" href="#top"><img src="avatar.webp" alt="" width="30" height="30"><span><span class="me-name" style="display:block">Rahul Gaikar</span><span class="me-role" style="display:block">Product designer</span></span></a>
+  <a class="me" href="#top"><img src="avatar.webp" alt="" width="30" height="30"><span><span class="me-name" style="display:block">By Gaikar</span><span class="me-role" style="display:block">Rahul Gaikar</span></span></a>
   <button class="icon-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="side" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h14M4 14h14"/></svg></button>
 </header>
 
@@ -706,7 +708,7 @@ section { scroll-margin-top: var(--edge); }
 <aside class="side" id="side" aria-label="Site">
   <button class="icon-btn side-close" id="menu-close" type="button" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
   <div class="side-top">
-    <a class="me" href="#top"><img src="avatar.webp" alt="" width="34" height="34"><span><span class="me-name" style="display:block">Rahul Gaikar</span><span class="me-role" style="display:block">Product designer</span></span></a>
+    <a class="me" href="#top"><img src="avatar.webp" alt="" width="34" height="34"><span><span class="me-name" style="display:block">By Gaikar</span><span class="me-role" style="display:block">Rahul Gaikar</span></span></a>
 
     <nav class="group" aria-label="What I make">
       <div class="group-label">What I make</div>
@@ -814,7 +816,7 @@ section { scroll-margin-top: var(--edge); }
           <span class="cta">Support</span>
         </a>
         <footer class="foot">
-          <span>Rahul Gaikar. Product designer by trade, builder by habit.</span>
+          <span>By Gaikar is Rahul Gaikar. Product designer by trade, builder by habit.</span>
           <span id="updated"></span>
         </footer>
       </div>
@@ -891,6 +893,7 @@ const SITE = {
     },
     {
       name: "Bucket List", kind: "Notion template", status: "Live", line: "Notion template for things you want",
+      img: "media/bucket-list.jpg",
       text: "A Notion template for the things you want to buy, learn, and do. Plan each wish with a price range, compare your options, then move it to the bucket with a photo, the final price, and how it went.",
       note: "Free, or pay what you want. I’ve used it myself for years. Works on Notion’s free plan.",
       links: [{ label: "Get the template", url: "https://rahulgaikar.gumroad.com/l/lromip" }]
